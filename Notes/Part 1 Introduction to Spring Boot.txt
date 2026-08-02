@@ -1,0 +1,85 @@
+1. What is Java?
+Java is a programming language.
+
+A Framework is a collection of ready-made code that helps developers build applications faster
+Spring
+Hibernate
+Angular
+
+Spring is a Java Framework used to build Enterprise Applications.
+
+It provides many features like:
+
+Dependency Injection
+Security
+Database Connectivity
+REST APIs
+Transaction Management
+
+
+Spring Boot is built on top of Spring Framework.
+It reduces configuration and helps create Spring applications quickly.
+
+convention over configuration
+embedded server
+APIs can be build in minutes
+
+===========================
+      LOOSE COUPLING
+===========================
+
+What is Coupling?
+-----------------
+Coupling is the dependency(one class needs another class to perform its work) between two classes.
+
+1. Tight Coupling ❌
+--------------------
+A class creates its own dependent object.
+
+Example:
+
+class Car {
+    Engine engine = new Engine();
+}
+
+Disadvantages:
+• Difficult to modify
+• Difficult to test
+• Less flexible
+• Low reusability
+
+2. Loose Coupling ✅
+---------------------
+A class receives its dependency from outside
+(Dependency Injection).
+
+Example:
+
+class Car {
+    Engine engine;
+
+    Car(Engine engine) {
+        this.engine = engine;
+    }
+}
+
+Advantages:
+• Easy to modify
+• Easy to test
+• More flexible
+• Better reusability
+• Easier maintenance
+
+Spring and Loose Coupling
+-------------------------
+Spring promotes Loose Coupling using
+Dependency Injection (DI). 
+
+Dependency Injection (DI)
+
+Dependency = Object needed by another object.
+Injection = Providing that object from outside
+
+The Spring IoC (Inversion of Control)
+Container creates and injects the required
+objects, reducing dependency between classes.
