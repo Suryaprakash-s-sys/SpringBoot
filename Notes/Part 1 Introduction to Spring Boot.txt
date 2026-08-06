@@ -1,3 +1,5 @@
+Part 1 Introduction to spring Boot
+
 1. What is Java?
 Java is a programming language.
 
@@ -83,3 +85,60 @@ Injection = Providing that object from outside
 The Spring IoC (Inversion of Control)
 Container creates and injects the required
 objects, reducing dependency between classes.
+
+--------------------------------------------------------------
+
+IOC and Dependency Injection
+
+Normally a developer creates object but this inverting control of object creation to spring.
+
+Inversion of Control (IoC)
+Inversion of Control (IoC) is a design principle in which the creation and management of objects are handled by the Spring Container instead of the programmer.
+
+In a normal Java application, the developer creates objects using the new keyword. In Spring, the container creates, manages, and provides the required objects.
+
+Inversion means transferring the control.
+Spring Container takes responsibility for
+Creating objects
+Managing objects
+Destroying objects
+
+Dependency Injection (DI) is a technique where the Spring Container provides the required dependent objects (dependencies) to a class instead of the class creating them using new.
+
+ApplicationContext is the main container in Spring that creates, stores, and manages all the objects (called beans) in your application.
+
+step 1 : create new project maven archetype, catalog: internal, archetype : quickstart
+step 2 : create a class in org.example (Student, teacher)
+step 3 : create a new directory resources in main
+step 4 : create ApplicationContext context=new ClassPathXmlApplicationContext("springconfig.xml");
+step 5 : springconfig.xml
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="
+        http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+    <!-- bean definitions here -->
+
+    <bean class="org.example.Student">
+
+    </bean>
+    
+    <bean class="org.example.Teacher">
+        
+    </bean>
+
+</beans>
+
+
+step 6 : add spring dependency in pom.xml
+    <!-- Source: https://mvnrepository.com/artifact/org.springframework/spring-context -->
+    <dependency>
+      <groupId>org.springframework</groupId>
+      <artifactId>spring-context</artifactId>
+      <version>7.0.8</version>
+      <scope>compile</scope>
+    </dependency>
+
+step 7: run 
+ 

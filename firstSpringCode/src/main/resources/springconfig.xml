@@ -6,13 +6,26 @@
 
     <!-- bean definitions here -->
 
-    <bean class="org.example.Student">
+    <bean id="st1" class="org.example.Student" autowire="constructor">
+    <constructor-arg index="0" value="10"/>
+    <constructor-arg index="1" value="1"/>
+    <constructor-arg index="2" ref="pc1"/>
 
     </bean>
 
     <bean class="org.example.Teacher">
 
     </bean>
+
+    <bean id="writer" class="org.example.Pen" >
+
+    </bean>
+
+    <bean id="pc1" class="org.example.Pencil">
+
+    </bean>
+
+
 
 </beans>
 

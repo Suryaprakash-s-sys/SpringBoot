@@ -1,13 +1,24 @@
 package org.example;
 
-public class Student
-{
+public class Student {
+
+    private int age;
+    private int roll;
+    private Writer writer;
+
+    public Student(int age, int roll, Writer writer) {
+        this.age = age;
+        this.roll = roll;
+        this.writer = writer;
+    }
+
     public Student()
     {
-        System.out.println("Student object created.....");
+
     }
-    public void show()
+
+    public void writeExam()
     {
-        System.out.println("In show method");
+        writer.write();
     }
 }
