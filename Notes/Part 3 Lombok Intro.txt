@@ -1,0 +1,38 @@
+Part 3 Lombok introduction
+
+Lombok is a Java library that automatically generates boilerplate code 
+(such as getters, setters, constructors, toString(), equals(), and hashCode()) 
+at compile time using annotations.
+
+step 1 : add Lombok library in plugins via settings
+step 2 : add @Data annotation
+
+student.java
+------------
+
+package org.example;
+
+import lombok.Data;
+
+@Data
+public class Student
+{
+    private int rollno;
+    private int age;
+}
+
+
+App.java
+---------
+package org.example;
+
+public class App 
+{
+    public static void main( String[] args )
+    {
+        Student student=new Student();
+        student.setAge(20);
+        System.out.println(student.getAge());
+        System.out.println(student.toString());
+    }
+}

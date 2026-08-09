@@ -1,0 +1,322 @@
+Part 4 Java Based Configurations
+
+Java-based configuration means configuring a Spring application using Java classes instead of XML configuration files
+
+@Configuration → tells Spring that this class contains configuration.
+@Bean → tells Spring to create and manage the returned object as a Spring Bean.	
+
+
+AnnotationConfigApplicationContext →  is a Spring class used to create the Spring Container using Java-based configuration.
+
+step 1: create a config class in config package 
+
+package org.example.config;
+
+import org.example.Student;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+
+@Configuration
+public class MyConfiguration
+{
+
+    @Bean
+    public Student student()
+    {
+        return new Student();
+    }
+
+
+
+}
+
+
+step 2 : 
+
+App.java
+
+package org.example;
+
+import org.example.config.MyConfiguration;
+import org.springframework.context.ApplicationContext;
+import org.springframework.context.ConfigurableApplicationContext;
+import org.springframework.context.annotation.AnnotationConfigApplicationContext;
+
+public class App
+{
+    public static void main( String[] args )
+    {
+        ApplicationContext context=new AnnotationConfigApplicationContext(MyConfiguration.class);
+        Student st= context.getBean(Student.class);
+        st.show();
+
+    }
+}
+
+
+=========================================================================================================================
+
+Configuration.class
+
+package org.example.config;
+
+import org.example.Pen;
+import org.example.Student;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+
+@Configuration
+public class MyConfiguration
+{
+
+    @Bean
+    public Student student()
+    {
+        Student student=new Student();
+        student.setRno(23);
+        student.setWriter(new Pen());
+        return student;
+    }
+
+
+
+}
+
+
+student.java
+-------------
+
+package org.example;
+
+public class Student
+{
+   private int rno;
+   private Writer writer;
+
+    public int getRno() {
+        return rno;
+    }
+
+    public void setRno(int rno) {
+        this.rno = rno;
+    }
+
+    public Writer getWriter() {
+        return writer;
+    }
+
+    public void setWriter(Writer writer) {
+        this.writer = writer;
+    }
+
+    public void writeExam()
+    {
+        writer.write();
+    }
+
+
+}
+
+
+App.java
+------------
+
+package org.example;
+
+import org.example.config.MyConfiguration;
+import org.springframework.context.ApplicationContext;
+import org.springframework.context.ConfigurableApplicationContext;
+import org.springframework.context.annotation.AnnotationConfigApplicationContext;
+
+public class App
+{
+    public static void main( String[] args )
+    {
+        ApplicationContext context=new AnnotationConfigApplicationContext(MyConfiguration.class);
+        Student st= context.getBean(Student.class);
+        st.writeExam();
+
+
+
+    }
+}
+
+=========================================================================================================================================================================================
+
+@AutoWiring
+
+package org.example.config;
+
+import org.example.Pen;
+import org.example.Pencil;
+import org.example.Student;
+import org.example.Writer;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+
+@Configuration
+public class MyConfiguration
+{
+
+    @Bean
+    public Student student(@Autowired Writer writer)
+    {
+        Student st=new Student();
+        st.setRno(23);
+        st.setWriter(writer);
+        return st;
+    }
+
+    @Bean
+    public Pencil pencil()
+    {
+        return new Pencil();
+    }
+
+
+
+}
+
+============================================================================================================================================================================================
+
+what if two beans are found - can use Qualifier or Primary ( 1st preference -> Qualifier )
+---------------------------
+
+package org.example.config;
+
+import org.example.Pen;
+import org.example.Pencil;
+import org.example.Student;
+import org.example.Writer;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.context.annotation.Primary;
+
+@Configuration
+public class MyConfiguration
+{
+
+    @Bean
+    public Student student(@Qualifier("pen") Writer writer)
+    {
+        Student st=new Student();
+        st.setRno(23);
+        st.setWriter(writer);
+        return st;
+    }
+
+    @Bean
+    @Primary
+    public Pencil pencil()
+    {
+        return new Pencil();
+    }
+
+    @Bean
+    public  Pen pen()
+    {
+        return new Pen();
+    }
+
+
+
+}
+
+
+============================================================================================================================================================================================
+
+Stereotype Annotations
+
+Stereotype annotations are Spring annotations used to identify classes as Spring-managed components and indicate their specific role in an application.
+
+@Component -> Create and manage an object of this class as a Spring Bean
+@Componentscan -> Search these packages for classes marked with @Component and its related annotations.
+
+Add @Component to all classes to spring can create and manage object of this class.
+
+step 1 :
+
+package org.example;
+
+import org.springframework.stereotype.Component;
+
+@Component
+public class Student
+{
+   private int rno;
+   private Writer writer;
+
+    public int getRno() {
+        return rno;
+    }
+
+    public void setRno(int rno) {
+        this.rno = rno;
+    }
+
+    public Writer getWriter() {
+        return writer;
+    }
+
+    public void setWriter(Writer writer) {
+        this.writer = writer;
+    }
+
+    public void writeExam()
+    {
+        writer.write();
+    }
+
+
+}
+
+
+step 2 : Update the Config file add @ComponentScan
+
+package org.example.config;
+
+import org.example.Student;
+import org.example.Writer;
+import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.ComponentScan;
+import org.springframework.context.annotation.Configuration;
+
+@Configuration
+@ComponentScan("org.example")
+public class MyConfiguration
+{
+    @Bean
+    public Student student(Writer writer)
+    {
+        Student st=new Student();
+        st.setRno(23);
+        st.setWriter(writer);
+        return st;
+    }
+
+}
+
+step 3 : add primary to @component if many classes depends on one class
+
+package org.example;
+
+import org.springframework.context.annotation.Primary;
+import org.springframework.stereotype.Component;
+
+@Component
+@Primary
+public class Pen implements Writer
+{
+    public void write()
+    {
+        System.out.println("Written using pen..");
+
+    }
+}
+
+
+
