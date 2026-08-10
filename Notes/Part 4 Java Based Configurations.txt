@@ -319,4 +319,155 @@ public class Pen implements Writer
 }
 
 
+============================================================================================================================================================================================
+
+
+Field Injection - Field injection is a type of Dependency Injection (DI) where Spring directly injects a dependency into a class variable (field).
+
+package org.example;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.stereotype.Component;
+
+@Component
+public class Student
+{
+   private int rno;
+
+   @Autowired
+   @Qualifier("pencil")
+   private Writer writer;
+
+    public int getRno() {
+        return rno;
+    }
+
+    public void setRno(int rno) {
+        this.rno = rno;
+    }
+
+    public Writer getWriter() {
+        return writer;
+    }
+
+    public void setWriter(Writer writer) {
+        this.writer = writer;
+    }
+
+    public void writeExam()
+    {
+        writer.write();
+    }
+
+
+}
+
+
+Setter Injection - Setter injection is a type of Dependency Injection where Spring injects the dependency through a setter method.
+
+    @Autowired
+    public void setWriter(Writer writer) {
+        this.writer = writer;
+    }
+
+put only one primary class either pen or pencil.
+
+    @Autowired
+    @Qualifier("pencil")
+    public void setWriter(Writer writer) {
+        this.writer = writer;
+    }
+
+
+Constructor injection - Setter injection is a type of Dependency Injection where Spring injects the dependency through a constructor.
+
+package org.example;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.stereotype.Component;
+
+@Component
+public class Student
+{
+   private int rno;
+
+   private Writer writer;
+
+    public int getRno() {
+        return rno;
+    }
+
+    public void setRno(int rno) {
+        this.rno = rno;
+    }
+
+    public Writer getWriter() {
+        return writer;
+    }
+
+    public void setWriter(Writer writer) {
+        this.writer = writer;
+    }
+
+    public void writeExam()
+    {
+        writer.write();
+    }
+
+    @Autowired
+    public Student(Writer writer) {
+        this.writer = writer;
+    }
+
+    public Student()
+    {
+
+    }
+}
+
+
+with Qualifier
+
+    @Autowired
+    public Student(@Qualifier("pencil") Writer writer) {
+        this.writer = writer;
+    }
+
+
+config.class
+-------------
+package org.example.config;
+
+import org.example.Student;
+import org.example.Writer;
+import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.ComponentScan;
+import org.springframework.context.annotation.Configuration;
+
+@Configuration
+@ComponentScan("org.example")
+public class MyConfiguration
+{
+    @Bean
+    public Student student(@Qualifier("pencil") Writer writer)
+    {
+        Student st=new Student();
+        st.setRno(23);
+        st.setWriter(writer);
+        return st;
+    }
+
+}
+
+
+
+
+
+
+
+
+
 

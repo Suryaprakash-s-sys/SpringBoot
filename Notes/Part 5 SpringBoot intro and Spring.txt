@@ -1,0 +1,36 @@
+Part 5 Spring Boot intro and Spring Initializer
+
+Spring is a Java framework used for developing enterprise applications, 
+while Spring Boot is built on top of Spring and simplifies development through auto-configuration, starter dependencies, embedded servers, and minimal configuration.
+
++--------------------------------------------+--------------------------------------+
+| Spring                                     | Spring Boot                          |
++--------------------------------------------+--------------------------------------+
+| Core framework                             | Built on top of Spring               |
+| Requires more configuration                | Requires less configuration          |
+| XML/Java/Annotations configuration         | Mostly uses auto-configuration       |
+| Manual dependency setup                    | Uses Starters                        |
+| Often needs external server configuration  | Comes with embedded server           |
+| More setup                                 | Quick to create and run              |
+| More control over configuration            | Convention over configuration        |
++--------------------------------------------+--------------------------------------+
+
+Scope of Bean
+
+In Spring Boot, the scope of a class/object means how long a Spring-managed object (bean) lives and how many instances of it Spring creates.
+
++-------------+-----------------------------------------------+
+| Scope       | Meaning                                       |
++-------------+-----------------------------------------------+
+| singleton   | Only ONE object for the entire Spring         |
+|             | container                                     |
++-------------+-----------------------------------------------+
+| prototype   | NEW object is created each time it is         |
+|             | requested                                     |
++-------------+-----------------------------------------------+
+| request     | ONE object is created for each HTTP request   |
++-------------+-----------------------------------------------+
+| session     | ONE object is created for each HTTP session   |
++-------------+-----------------------------------------------+
+| application | ONE object for the entire web application     |
++-------------+-----------------------------------------------+
