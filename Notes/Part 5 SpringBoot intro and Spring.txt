@@ -34,3 +34,24 @@ In Spring Boot, the scope of a class/object means how long a Spring-managed obje
 +-------------+-----------------------------------------------+
 | application | ONE object for the entire web application     |
 +-------------+-----------------------------------------------+
+
+
+SingeltonSope
+-------------
+
+@SpringBootApplication
+public class FirstSpringBootCodeApplication {
+
+	public static void main(String[] args)
+	{
+		ApplicationContext context=SpringApplication.run(FirstSpringBootCodeApplication.class, args);
+		Student student=context.getBean(Student.class);
+		student.rno=21;
+		Student student1=context.getBean(Student.class);
+		student.show();
+		student1.show();
+	}
+
+}
+
+Even though we request the Student bean twice from the Spring container, only one object is created because the default scope is Singleton. Both references point to the same object.

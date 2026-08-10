@@ -11,10 +11,8 @@ public class FirstSpringBootCodeApplication {
 	{
 		ApplicationContext context=SpringApplication.run(FirstSpringBootCodeApplication.class, args);
 		Student student=context.getBean(Student.class);
-		student.rno=21;
-		Student student1=context.getBean(Student.class);
-		student.show();
-		student1.show();
+		student.writeExam();
+
 	}
 
 }

@@ -1,0 +1,242 @@
+Part 6 Dependency Injection in Spring Boot
+
+Field Injection
+-----------------
+
+Student.java
+-------------
+
+package com.example.firstSpringBootCode;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Scope;
+import org.springframework.stereotype.Component;
+
+@Component
+public class Student
+{
+    @Autowired
+    private Pen pen;
+
+    public void writeExam()
+    {
+        pen.write();
+    }
+}
+
+
+Pen.java
+--------
+
+package com.example.firstSpringBootCode;
+
+import org.springframework.stereotype.Component;
+
+@Component
+public class Pen
+{
+
+    public void write()
+    {
+        System.out.println("Written using pen");
+    }
+
+}
+
+
+Main.java
+-----------
+
+package com.example.firstSpringBootCode;
+
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.context.ApplicationContext;
+
+@SpringBootApplication
+public class FirstSpringBootCodeApplication {
+
+	public static void main(String[] args)
+	{
+		ApplicationContext context=SpringApplication.run(FirstSpringBootCodeApplication.class, args);
+		Student student=context.getBean(Student.class);
+		student.writeExam();
+
+	}
+
+}
+
+
+==============================================================================================================================================================================
+
+Setter Injection
+
+package com.example.firstSpringBootCode;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Scope;
+import org.springframework.stereotype.Component;
+
+@Component
+public class Student
+{
+    private Pen pen;
+
+    public Pen getPen() {
+        return pen;
+    }
+
+    @Autowired
+    public void setPen(Pen pen) {
+        this.pen = pen;
+    }
+
+    public void writeExam()
+    {
+        pen.write();
+    }
+}
+
+==============================================================================================================================================================================
+
+Constructor injection
+------------------------
+
+package com.example.firstSpringBootCode;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Scope;
+import org.springframework.stereotype.Component;
+
+@Component
+public class Student
+{
+    private Pen pen;
+
+    @Autowired
+    public Student(Pen pen) {
+        this.pen = pen;
+    }
+
+    public Pen getPen() {
+        return pen;
+    }
+
+    public void setPen(Pen pen) {
+        this.pen = pen;
+    }
+
+    public void writeExam()
+    {
+        pen.write();
+    }
+}
+
+==============================================================================================================================================================================
+
+Loose Coupling
+---------------
+
+Step 1: Create three classes: Pen, Pencil, and Sketch, along with an interface called Writer.
+
+Step 2: Implement the Writer interface in all three classes.
+
+Step 3: Use @Primary to specify which class's object should be created by default when multiple implementations of the same interface are available.
+
+Pencil.java
+-------------
+
+package com.example.firstSpringBootCode;
+
+import org.springframework.stereotype.Component;
+
+@Component
+@Primary
+public class Pencil implements  Writer
+{
+    public void write()
+    {
+        System.out.println("Written using Pencil");
+    }
+}
+
+
+Pen.java
+---------
+
+package com.example.firstSpringBootCode;
+
+import org.springframework.context.annotation.Primary;
+import org.springframework.stereotype.Component;
+
+@Component
+public class Pen implements Writer
+{
+
+    public void write()
+    {
+        System.out.println("Written using pen");
+    }
+
+}
+
+Writer.java
+-------------
+
+package com.example.firstSpringBootCode;
+
+import org.springframework.stereotype.Component;
+
+@Component
+public interface Writer
+{
+    void write();
+}
+
+
+Student.java
+-------------
+package com.example.firstSpringBootCode;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Scope;
+import org.springframework.stereotype.Component;
+
+@Component
+public class Student
+{
+    @Autowired
+    private Writer writer;
+
+    public void writeExam()
+    {
+        writer.write();
+    }
+}
+
+
+Using Qualifier
+----------------
+
+package com.example.firstSpringBootCode;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.context.annotation.Scope;
+import org.springframework.stereotype.Component;
+
+@Component
+public class Student
+{
+    @Autowired
+    @Qualifier("pen")
+    private Writer writer;
+
+
+    public void writeExam()
+    {
+        writer.write();
+    }
+}
+
+

@@ -1,13 +1,20 @@
 package com.example.firstSpringBootCode;
 
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Component;
 
 @Component
 public class Student
 {
-    int rno;
-    public void show()
+    @Autowired
+    @Qualifier("pen")
+    private Writer writer;
+
+
+    public void writeExam()
     {
-        System.out.println(rno);
+        writer.write();
     }
 }
