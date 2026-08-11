@@ -1,0 +1,278 @@
+Part 7 Spring Boot Architecture 
+
+1. API
+-------
+
+API stands for Application Programming Interface.
+
+It allows two or more software applications to communicate
+with each other.
+
+Example:
+    Android App <----> REST API <----> Server
+
+
+2. REST
+--------
+
+REST stands for Representational State Transfer.
+
+REST is an architectural style used for designing web APIs.
+
+A RESTful API allows clients to communicate with a server
+using HTTP requests and responses.
+
+First Spring API
+----------------
+
+step 1 : create a controller class
+
+helloController.java
+-------------------
+
+package com.example.firstSpringApi;
+
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController
+public class HelloController
+{
+    @GetMapping("/")
+    public String greet()
+    {
+        return "Hello from First API";
+    }
+}
+
+
+SPRING BOOT ARCHITECTURE
+========================
+
+A typical Spring Boot application is divided into
+different layers. Each layer has a specific responsibility.
+
+
+1. MAIN LAYERS
+--------------
+
+    +------------------+
+    |      Client      |
+    +------------------+
+             |
+             | JSON
+             v
+    +------------------+
+    |   API Layer      |
+    |   Controller     |
+    +------------------+
+             |
+             v
+    +------------------+
+    |  Business Layer  |
+    |     Service      |
+    +------------------+
+             |
+             v
+    +------------------+
+    | Repository Layer |
+    +------------------+
+             |
+             v
+    +------------------+
+    |    Database      |
+    +------------------+
+
+
+2. CLIENT
+---------
+
+The Client is the application that communicates with the
+Spring Boot application.
+
+Examples:
+    - React
+    - Angular
+    - Android application
+    - Web browser
+    - Postman
+
+The client sends HTTP requests and receives responses,
+usually in JSON format.
+
+
+3. API LAYER
+------------
+
+The API Layer is responsible for handling requests from
+the client.
+
+In Spring Boot, the Controller is used as the API layer.
+
+Main responsibility:
+    - Receive HTTP requests
+    - Process request data
+    - Call the Service layer
+    - Return the response to the client
+
+Common annotation:
+
+    @RestController
+
+
+4. BUSINESS LAYER
+-----------------
+
+The Business Layer contains the business logic of the
+application.
+
+In Spring Boot, the Service class is used for this layer.
+
+Common annotation:
+
+    @Service
+
+
+5. REPOSITORY LAYER
+-------------------
+
+The Repository Layer is responsible for communicating
+with the database.
+
+Main responsibility:
+    - Insert data
+    - Retrieve data
+    - Update data
+    - Delete data
+
+Common annotation:
+
+    @Repository
+
+
+6. DATABASE
+-----------
+
+The Database is used to permanently store application data.
+
+Examples:
+
+    - MySQL
+    - PostgreSQL
+    - H2
+
+The Repository layer communicates with the database.
+
+
+7. COMPLETE REQUEST FLOW
+------------------------
+
+    Client
+       |
+       | HTTP Request
+       | JSON
+       v
+    Controller
+       |
+       | Calls
+       v
+    Service
+       |
+       | Calls
+       v
+    Repository
+       |
+       | Database operation
+       v
+    Database
+
+    Database
+       |
+       | Data
+       v
+    Repository
+       |
+       v
+    Service
+       |
+       v
+    Controller
+       |
+       | JSON Response
+       v
+    Client
+
+
+8. IMPORTANT ANNOTATIONS
+------------------------
+
+    @RestController
+        -> Used to create REST API controllers.
+
+    @Service
+        -> Used to create the Service layer.
+
+    @Repository
+        -> Used to create the Repository layer.
+
+
+9. SIMPLE RESPONSIBILITY TABLE
+-------------------------------
+
+    Layer           Responsibility
+    ------------------------------------------------
+    Client          Sends requests and receives responses
+
+    Controller      Handles HTTP requests
+
+    Service         Contains business logic
+
+    Repository      Communicates with database
+
+    Database        Stores application data
+
+=======================================================================================================================================================================================
+
+step 1 : create Packages Controller, Service 
+
+HelloController.java
+--------------------
+
+package com.example.firstSpringApi.controller;
+
+import com.example.firstSpringApi.service.HelloService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController
+public class HelloController
+{
+
+    @Autowired
+    public HelloService service;
+
+    @GetMapping("/")
+    public String greet()
+    {
+        return service.greet();
+    }
+}
+
+
+HelloService.java
+--------------------
+
+package com.example.firstSpringApi.service;
+
+import org.springframework.stereotype.Service;
+
+@Service
+public class HelloService
+{
+    public String greet()
+    {
+        return "Hello from First Api service";
+    }
+}
+
