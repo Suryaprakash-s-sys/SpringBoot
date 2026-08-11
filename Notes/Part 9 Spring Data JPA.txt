@@ -1,0 +1,177 @@
+Part 9 Spring Data JPA
+
+ORM is a technique that maps Java objects to database tables, allowing developers to interact with the database using Java objects instead of writing SQL queries manually.
+
+ORM tools are software frameworks that help map Java objects to database table
+
+1. Hibernate
+2. EclipseLink
+3. MyBatis
+4. OpenJPA
+
+JPA (Java Persistence API)
+
+JPA is a Java specification used to manage and store Java objects in a relational database.
+
+
+model
+------
+Student.java
+-----------
+
+package com.example.StudentJPA.model;
+
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+
+@Entity
+@Data
+public class Student
+{
+    @Id
+    private int rno;
+    private String name;
+    private String dept;
+
+    public Student(int rno, String name, String dept) {
+        this.rno = rno;
+        this.name = name;
+        this.dept = dept;
+    }
+
+    public Student() {
+
+    }
+}
+
+
+Controller
+-----------
+StudentController.java
+----------------------
+package com.example.StudentJPA.controller;
+
+import com.example.StudentJPA.model.Student;
+import com.example.StudentJPA.service.StudentService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+
+@RestController
+public class StudentController
+{
+    @Autowired
+    StudentService service;
+
+    @GetMapping("students")
+    public List<Student> getAllStudents()
+    {
+        return service.getAllStudents();
+    }
+
+    @GetMapping("students/{rno}")
+    public Student getStudentByRno(@PathVariable("rno") int rno)
+    {
+        return service.getStudentByRno(rno);
+    }
+
+    @PostMapping("students")
+    public String addStudent(@RequestBody Student student)
+    {
+        return service.addStudent(student);
+
+    }
+
+    @PutMapping("students")
+    public String updateStudent(@RequestBody Student student)
+    {
+        return service.updateStudent(student);
+
+    }
+
+    @DeleteMapping("students/{rno}")
+    public String deleteStudent(@PathVariable("rno") int rno)
+    {
+        return service.deleteStudent(rno);
+    }
+
+
+}
+
+
+Service
+---------
+StudentService.java
+-------------------
+
+package com.example.StudentJPA.service;
+
+import com.example.StudentJPA.model.Student;
+import com.example.StudentJPA.repository.StudentRepository;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+import org.springframework.web.bind.annotation.RequestBody;
+
+import java.util.List;
+
+@Service
+public class StudentService {
+
+    @Autowired
+    StudentRepository repo;
+
+    public List<Student> getAllStudents()
+    {
+        return repo.findAll();
+    }
+
+    public String addStudent(Student student)
+    {
+        repo.save(student);
+        return "Student Added Successfully";
+    }
+
+    public Student getStudentByRno(int rno)
+    {
+        return repo.findById(rno).orElse(new Student());
+    }
+
+    public String updateStudent(Student student)
+    {
+        repo.save(student);
+        return "Student updated Successfully";
+    }
+
+    public String deleteStudent(int rno)
+    {
+        repo.deleteById(rno);
+        return "Student is Deleted";
+    }
+}
+
+StudentRepo.java
+--------------------
+
+package com.example.StudentJPA.repository;
+
+import com.example.StudentJPA.model.Student;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
+
+import java.util.List;
+
+@Repository
+public interface StudentRepository extends JpaRepository<Student,Integer>
+{
+
+
+    void deleteByRno(int rno);
+
+    Student getStudentByRno(int rno);
+}
+
+
+

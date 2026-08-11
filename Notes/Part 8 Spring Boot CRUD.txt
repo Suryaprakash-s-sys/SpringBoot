@@ -1,0 +1,183 @@
+Part 8 Spring Boot CRUD 
+
+HTTP Methods -> GET POST
+------------------------
+
+step 1 : add spring web, Lombok in the spring initializer
+step 2 : import the project add the packages model, controller, service
+
+model
+-------
+student.java
+------------
+
+package com.example.StudentCRUD.model;
+
+import lombok.AllArgsConstructor;
+import lombok.Data;
+
+@Data
+@AllArgsConstructor
+public class Student
+{
+    int rno;
+    String name;
+    String dept;
+}
+
+
+Controller
+------------
+StudentController.java
+----------------------
+
+package com.example.StudentCRUD.controller;
+
+import com.example.StudentCRUD.model.Student;
+import com.example.StudentCRUD.service.StudentService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+
+@RestController
+public class StudentController
+{
+    @Autowired
+    StudentService service;
+
+    @GetMapping("students")
+    public List<Student> getStudents()
+    {
+        return service.getStudents();
+    }
+
+    @GetMapping("students/{rno}")
+    public Student getStudentByRno(@PathVariable("rno") int rno)
+    {
+        return service.getStudentByRno(rno);
+    }
+
+    @PostMapping("students")
+    public String addStudent(@RequestBody Student student)
+    {
+        service.addStudent(student);
+        return "Student Added Successfully";
+    }
+
+    @PutMapping("students")
+    public String updateStudent(@RequestBody Student student)
+    {
+        return service.updateStudent(student);
+    }
+
+    @DeleteMapping("students/{rno}")
+    public String deleteStudent(@PathVariable ("rno") int rno)
+    {
+        return service.deleteStudent(rno);
+        
+    }
+
+}
+
+
+
+Service
+---------
+StudentService.java
+------------------
+
+package com.example.StudentCRUD.service;
+
+import com.example.StudentCRUD.model.Student;
+import lombok.Getter;
+import org.springframework.stereotype.Service;
+
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+
+@Service
+public class StudentService {
+
+
+    List<Student> Students=new ArrayList<>(Arrays.asList(
+            new Student(1,"Surya","ECE"),
+            new Student(2,"Krishna","ECE")
+    ));
+
+    public List<Student> getStudents()
+    {
+        return Students;
+    }
+
+    public Student getStudentByRno(int rno)
+    {
+        int index=0;
+        for(int i=0;i<Students.size();i++)
+        {
+            if(Students.get(i).getRno()==rno)
+                index=i;
+
+
+        }
+
+        return Students.get(index);
+    }
+
+    public void addStudent(Student student)
+    {
+            Students.add(student);
+    }
+
+    public String updateStudent(Student student)
+    {
+        int index=0;
+        boolean found=false;
+        for(int i=0;i<Students.size();i++)
+        {
+            if(Students.get(i).getRno()==student.getRno())
+            {
+                found=true;
+                index=i;
+                break;
+            }
+        }
+
+        if(found)
+        {
+            Students.set(index,student);
+            return "Student Updated Successfully";
+        }
+        else
+        {
+            return "Student data not found";
+        }
+    }
+
+    public String deleteStudent(int rno)
+    {
+        int index=0;
+        boolean found=false;
+        for(int i=0;i<Students.size();i++)
+        {
+            if(Students.get(i).getRno()==rno)
+            {
+                index=i;
+                found=true;
+                break;
+            }
+        }
+
+        if(found)
+        {
+            Students.remove(index);
+            return "Student Removed Successfully";
+        }
+        else
+        {
+            return "Student data not Found";
+        }
+    }
+}
+
