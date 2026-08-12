@@ -1,0 +1,49 @@
+Part 10 Spring Data JPA Declaring Methods, Native Query
+
+Controller
+
+    @GetMapping("students/dept/{dept}")
+    public List<Student> findByDept(@PathVariable("dept") String dept)
+    {
+        return service.findByDept(dept);
+    }
+
+Service
+
+    public List<Student> findByDept(String Dept)
+    {
+        return repo.findByDept(Dept);
+
+    }
+
+Repository
+
+List<Student> findByDept(String Dept);
+
+
+=====================================================================================================================================================================================
+
+Controller
+
+    @PostMapping("students/filter")
+    public List<Student> findByNameAndDept(@Param("name") String name, @Param("dept") String dept)
+    {
+        return service.findByNameAndDept(name,dept);
+    }
+
+service
+
+
+    public List<Student> findByNameAndDept(String name, String dept)
+    {
+        return repo.findByNameAndDept(name,dept);
+    }
+
+Repo
+
+
+    @Query(nativeQuery = true, value = "Select * from Student where name=:name and dept =:dept")
+    List<Student> findByNameAndDept(@Param("name") String name,@Param("dept") String dept);
+
+}
+

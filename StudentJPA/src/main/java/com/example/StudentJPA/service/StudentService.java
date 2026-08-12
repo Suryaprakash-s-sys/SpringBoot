@@ -41,4 +41,16 @@ public class StudentService {
         repo.deleteById(rno);
         return "Student is Deleted";
     }
+
+
+    public List<Student> findByDept(String Dept)
+    {
+        return repo.findByDept(Dept);
+
+    }
+
+    public List<Student> findByNameAndDept(String name, String dept)
+    {
+        return repo.findByNameAndDept(name,dept);
+    }
 }
