@@ -1,0 +1,35 @@
+form
+{
+    display: flex;
+    flex-direction: column;
+    margin: auto;
+    width: 300px;
+    height: 300px;
+    padding: 20px;
+    border: 2px solid rgb(6, 6, 6);
+    font-size: large;
+    font-family: sans-serif;
+    background-color: rgb(198, 196, 192);
+}
+
+input
+{
+    margin-top: 30px;
+    width: 250px;
+    height: 200px;
+
+}
+select
+{
+    margin-top: 30px;
+    
+}
+option
+{
+    height: 200px;
+}
+button
+{
+    width: 70px;
+    height: 40px;
+}

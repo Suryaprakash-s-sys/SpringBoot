@@ -1,0 +1,21 @@
+div
+{
+    text-align: center;
+    margin-top: 70px;
+    font-family: sans-serif;
+}
+
+button
+{
+    background-color: rgb(108, 105, 105);
+    color:white;
+    padding: 20px 40px;
+    margin: 5px;
+    border-radius: 5px;
+
+}
+
+button:hover
+{
+    background-color: black;
+}
